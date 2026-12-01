@@ -1,10 +1,11 @@
 <?php
 
 /**
- * Card lateral da tela de configuração do Fee Recovery.
+ * Card lateral e cards de destaque da tela de configuração do Fee Recovery.
  *
- * Adaptado do card do Payment Gateway Pix for GiveWP (logo, links, avaliação
- * e contatos), com as URLs do Fee Recovery.
+ * Adaptado do admin do Payment Gateway Pix for GiveWP: card escuro com logo,
+ * versão, links e contatos; avisos de recursos em cards verdes; e card
+ * promocional roxo. As URLs e os textos são os do Fee Recovery.
  *
  * @package    Fee_Recovery_For_Givewp
  * @subpackage Fee_Recovery_For_Givewp/admin/partials
@@ -27,6 +28,21 @@ if (defined('LKN_FEE_RECOVERY_PRO_VERSION')) {
 if (defined('GIVE_VERSION')) {
     $version .= ' | GiveWP v' . GIVE_VERSION;
 }
+
+$feature_messages = array(
+    array(
+        'strong' => __('NOVO:', 'fee-recovery-for-givewp'),
+        'text'   => __('Taxa por formulário e por método de pagamento, exclusivo da versão PRO.', 'fee-recovery-for-givewp'),
+    ),
+    array(
+        'strong' => __('NOVO:', 'fee-recovery-for-givewp'),
+        'text'   => __('Compatível com o novo formulário de doação 3.0 do GiveWP.', 'fee-recovery-for-givewp'),
+    ),
+    array(
+        'strong' => __('ATUALIZADO:', 'fee-recovery-for-givewp'),
+        'text'   => __('Cálculo da taxa corrigido nos formulários legacy, com suporte a valores decimais e qualquer moeda.', 'fee-recovery-for-givewp'),
+    ),
+);
 ?>
 <div class="lkn-fee-card-container">
     <div id="lknFeeSideCard">
@@ -78,6 +94,41 @@ if (defined('GIVE_VERSION')) {
                 <a href="https://t.me/wpprobr" target="_blank" rel="noopener noreferrer">
                     <img src="<?php echo esc_url($plugin_url . 'admin/images/telegram-icon.svg'); ?>"
                          alt="Telegram" class="lkn-fee-contact-icon">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <?php foreach ($feature_messages as $message) : ?>
+        <div class="lkn-fee-feature-message">
+            <span class="lkn-fee-feature-icon" aria-hidden="true">✔️</span>
+            <div class="lkn-fee-feature-text-container">
+                <span class="lkn-fee-feature-text-line">
+                    <strong><?php echo esc_html($message['strong']); ?></strong>
+                    <?php echo esc_html($message['text']); ?>
+                </span>
+            </div>
+        </div>
+    <?php endforeach; ?>
+
+    <div class="lkn-fee-promo-card">
+        <div class="lkn-fee-promo-decor" aria-hidden="true"></div>
+        <div class="lkn-fee-promo-content">
+            <h3 class="lkn-fee-promo-title"><?php echo esc_html__('Turbine o GiveWP com Plugins', 'fee-recovery-for-givewp'); ?></h3>
+            <hr class="lkn-fee-promo-divider">
+            <p class="lkn-fee-promo-description">
+                <?php echo esc_html__('Leve suas doações para o próximo nível com soluções completas. Aceite PagSeguro, Mercado Pago, Criptomoedas e PIX. Ofereça suporte a multimoedas e muito mais, tudo integrado diretamente ao seu WordPress!', 'fee-recovery-for-givewp'); ?>
+            </p>
+            <div class="lkn-fee-promo-buttons">
+                <a class="lkn-fee-promo-button lkn-fee-promo-button-install"
+                   href="https://www.linknacional.com.br/wordpress/"
+                   target="_blank" rel="noopener noreferrer">
+                    <?php echo esc_html__('Suporte', 'fee-recovery-for-givewp'); ?>
+                </a>
+                <a class="lkn-fee-promo-button lkn-fee-promo-button-learn"
+                   href="https://www.linknacional.com.br/wordpress/givewp/"
+                   target="_blank" rel="noopener noreferrer">
+                    <?php echo esc_html__('Saiba mais', 'fee-recovery-for-givewp'); ?>
                 </a>
             </div>
         </div>
