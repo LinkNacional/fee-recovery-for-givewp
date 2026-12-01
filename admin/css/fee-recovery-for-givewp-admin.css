@@ -19,9 +19,9 @@
 }
 
 .lkn-fee-settings-container {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    max-width: calc(100% - 390px);
+    max-width: none;
 }
 
 /* ---------- Cada linha da tabela vira um card ---------- */
@@ -186,7 +186,8 @@
 /* ---------- Card lateral ---------- */
 
 .lkn-fee-card-container {
-    flex: 0 0 22%;
+    flex: 0 0 340px;
+    max-width: 340px;
     min-width: 320px;
     position: sticky;
     top: 80px;
@@ -201,7 +202,7 @@
     font-family: 'Inter', 'Roboto', sans-serif;
     color: #fff;
     width: 100%;
-    max-width: 370px;
+    max-width: 100%;
     height: fit-content;
     background-color: #121519;
     background-image: url('../images/backgroundCardRight.svg'), url('../images/backgroundCardLeft.svg');
