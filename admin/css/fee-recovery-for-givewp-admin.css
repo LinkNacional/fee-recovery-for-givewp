@@ -191,11 +191,11 @@
 /* ---------- Card lateral ---------- */
 
 .lkn-fee-card-container {
-    /* o sidebar acompanha a tela, mas com folga: 340px no piso e 460px no
-       teto. 340px fixos apertavam o texto; 28% (520px no teto) alargava demais
-       e comia os campos. */
-    flex: 0 0 clamp(340px, 25%, 460px);
-    max-width: 460px;
+    /* largura praticamente fixa: 340px no piso e no maximo 360px. Crescer
+       junto com a tela (25%/460px) deixava o card enorme em 1920 e roubava
+       espaco dos campos. */
+    flex: 0 0 clamp(340px, 20%, 360px);
+    max-width: 360px;
     min-width: 340px;
     position: sticky;
     top: 80px;
