@@ -505,7 +505,9 @@
 
 /* ---------- Responsivo ---------- */
 
-@media (max-width: 1240px) {
+/* o layout em duas colunas so cabe quando o conteudo tem ~690px + 360px do
+   sidebar + 20px de gap. Abaixo disso a tabela vazava por cima do card. */
+@media (max-width: 1290px) {
     #lknFeeSettingsFlexContainer {
         flex-direction: column !important;
     }
@@ -521,6 +523,10 @@
         top: auto !important;
         min-width: 0;
         width: 100%;
+        /* em coluna nao existe card lateral: o bloco ocupa a linha toda.
+           sem isso o max-width do desktop (520px) deixava faixa morta. */
+        max-width: none !important;
+        flex: 0 0 auto;
         margin-bottom: 20px;
     }
 
