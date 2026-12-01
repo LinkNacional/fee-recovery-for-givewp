@@ -26,9 +26,56 @@
         if (tr.closest('table') !== tbl) return
         tr.classList.add('lkn-fee-card-row')
         tr.setAttribute('data-lkn-panel', lknFeePanelForRow(tr))
+        lknFeeBuildCardHeader(tr)
         rows.push(tr)
       })
     })
+
+    /**
+     * Reproduz a estrutura interna do card do PIX:
+     * titulo em negrito + subtitulo com a descricao + divisor + campo.
+     */
+    function lknFeeBuildCardHeader (tr) {
+      var th = tr.querySelector('th')
+      var td = tr.querySelector('td')
+      if (!th || !td || td.querySelector('.lkn-fee-card-header')) return
+
+      var titleEl = th.querySelector('label')
+      if (!titleEl) return
+
+      var header = document.createElement('div')
+      header.className = 'lkn-fee-card-header'
+
+      var label = document.createElement('label')
+      label.className = 'lkn-fee-card-label'
+      label.textContent = titleEl.textContent.trim()
+      if (titleEl.getAttribute('for')) {
+        label.setAttribute('for', titleEl.getAttribute('for'))
+      }
+      header.appendChild(label)
+
+      // a descricao do Give fica em .give-field-description dentro do td
+      var descEl = td.querySelector('.give-field-description')
+      if (descEl) {
+        var subtitle = document.createElement('div')
+        subtitle.className = 'lkn-fee-card-subtitle'
+        var paragraph = document.createElement('p')
+        // move os nos reais (preserva ids, links e listeners) para o <p>
+        while (descEl.firstChild) {
+          paragraph.appendChild(descEl.firstChild)
+        }
+        subtitle.appendChild(paragraph)
+        header.appendChild(subtitle)
+        descEl.parentNode.removeChild(descEl)
+      }
+
+      var divider = document.createElement('div')
+      divider.className = 'lkn-fee-card-divider'
+      header.appendChild(divider)
+
+      td.insertBefore(header, td.firstChild)
+      th.style.display = 'none'
+    }
 
     function lknFeePanelForRow (tr) {
       var input = tr.querySelector('input, select, textarea')
@@ -51,9 +98,9 @@
 
     // 2.1 Nav de abas (adaptada do .lkn-pix-menu do PIX)
     var panels = [
-      { id: 'fee', label: 'Taxas' },
-      { id: 'license', label: 'Licença' },
-      { id: 'forms', label: 'Formulários' }
+      { id: 'fee', label: 'Taxas', title: 'Configurações de Taxa' },
+      { id: 'license', label: 'Licença', title: 'Configurações de Licença' },
+      { id: 'forms', label: 'Formulários', title: 'Configurações dos Formulários' }
     ]
     var present = panels.filter(function (panel) {
       return rows.some(function (tr) { return tr.getAttribute('data-lkn-panel') === panel.id })
@@ -83,6 +130,26 @@
       })
 
       container.insertBefore(menu, tables[0].parentNode === container ? tables[0] : container.firstChild)
+
+      // Titulo de secao por painel (mesmo padrao do PGPFGForGivewpAdminSettingsP do PIX).
+      // Monta em ordem e insere o bloco de uma vez, senao os titulos saem invertidos.
+      var headingFragment = document.createDocumentFragment()
+      present.forEach(function (panel) {
+        var heading = document.createElement('div')
+        heading.className = 'lkn-fee-panel-heading'
+        heading.setAttribute('data-lkn-panel-heading', panel.id)
+
+        var paragraph = document.createElement('p')
+        paragraph.className = 'lkn-fee-panel-title'
+        paragraph.textContent = panel.title
+        heading.appendChild(paragraph)
+
+        heading.appendChild(document.createElement('hr'))
+
+        headingFragment.appendChild(heading)
+      })
+
+      container.insertBefore(headingFragment, tables[0])
     }
 
     // 3. Ajusta inputs numéricos
