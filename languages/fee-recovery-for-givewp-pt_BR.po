@@ -130,3 +130,27 @@ msgstr ""
 #: includes/class-fee-recovery-for-givewp.php:322
 msgid "Settings"
 msgstr "Configurações"
+
+#: admin/class-fee-recovery-for-givewp-admin.php:158
+msgid "Choose how the fee option will be offered to donors."
+msgstr "Escolha como a opção de taxa será oferecida aos doadores."
+
+#: admin/class-fee-recovery-for-givewp-admin.php:170
+msgid "Amount in the store currency, for example 1.99."
+msgstr "Valor na moeda da loja, por exemplo 1,99."
+
+#: admin/class-fee-recovery-for-givewp-admin.php:182
+msgid "Percentage applied over the donation amount, for example 2."
+msgstr "Percentual aplicado sobre o valor da doação, por exemplo 2."
+
+#: admin/class-fee-recovery-for-givewp-admin.php:194
+msgid "Use ## where the fee amount should appear."
+msgstr "Use ## onde o valor da taxa deve aparecer."
+
+#: admin/class-fee-recovery-for-givewp-admin.php:206
+msgid "Applies to the new donation form (Form 3.0)."
+msgstr "Aplica-se ao novo formulário de doação (Form 3.0)."
+
+#: admin/class-fee-recovery-for-givewp-admin.php:218
+msgid "Applies to the legacy donation form."
+msgstr "Aplica-se ao formulário de doação legado."

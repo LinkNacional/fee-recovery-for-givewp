@@ -32,49 +32,74 @@
     })
 
     /**
-     * Reproduz a estrutura interna do card do PIX:
-     * titulo em negrito + subtitulo com a descricao + divisor + campo.
+     * Segue o padrao do PIX:
+     *   th = coluna da esquerda (titulo + descricao do campo)
+     *   td = card branco (label + subtitulo + divisor + campo)
+     * Os textos do card vem dos atributos gerados na definicao do campo:
+     * bloco_title, block_sub_title e block_description.
      */
     function lknFeeBuildCardHeader (tr) {
       var th = tr.querySelector('th')
       var td = tr.querySelector('td')
-      if (!th || !td || td.querySelector('.lkn-fee-card-header')) return
+      if (!th || !td || td.querySelector('.lkn-fee-card-body')) return
 
-      var titleEl = th.querySelector('label')
-      if (!titleEl) return
-
-      var header = document.createElement('div')
-      header.className = 'lkn-fee-card-header'
-
-      var label = document.createElement('label')
-      label.className = 'lkn-fee-card-label'
-      label.textContent = titleEl.textContent.trim()
-      if (titleEl.getAttribute('for')) {
-        label.setAttribute('for', titleEl.getAttribute('for'))
-      }
-      header.appendChild(label)
-
-      // a descricao do Give fica em .give-field-description dentro do td
+      // 1. a descricao do campo passa para a coluna da esquerda
       var descEl = td.querySelector('.give-field-description')
       if (descEl) {
-        var subtitle = document.createElement('div')
-        subtitle.className = 'lkn-fee-card-subtitle'
-        var paragraph = document.createElement('p')
-        // move os nos reais (preserva ids, links e listeners) para o <p>
+        var thParagraph = document.createElement('p')
         while (descEl.firstChild) {
-          paragraph.appendChild(descEl.firstChild)
+          thParagraph.appendChild(descEl.firstChild)
         }
-        subtitle.appendChild(paragraph)
-        header.appendChild(subtitle)
+        th.appendChild(thParagraph)
         descEl.parentNode.removeChild(descEl)
+      }
+
+      // 2. metadados do campo
+      var field = td.querySelector('input, select, textarea, fieldset')
+      if (field && 'fieldset' === field.tagName.toLowerCase()) {
+        field = field.querySelector('input') || field
+      }
+      if (!field) return
+
+      var blockTitle = field.getAttribute('bloco_title')
+      var blockSubtitle = field.getAttribute('block_sub_title')
+      var blockDescription = field.getAttribute('block_description')
+
+      var body = document.createElement('div')
+      body.className = 'lkn-fee-card-body'
+
+      if (blockTitle) {
+        var label = document.createElement('label')
+        label.className = 'lkn-fee-card-label'
+        label.textContent = blockTitle
+        if (field.getAttribute('id')) {
+          label.setAttribute('for', field.getAttribute('id'))
+        }
+        body.appendChild(label)
+      }
+
+      if (blockSubtitle) {
+        var subtitle = document.createElement('div')
+        subtitle.className = 'lkn-fee-subtitle'
+        var subtitleParagraph = document.createElement('p')
+        subtitleParagraph.textContent = blockSubtitle
+        subtitle.appendChild(subtitleParagraph)
+        body.appendChild(subtitle)
+      }
+
+      if (blockDescription) {
+        var description = document.createElement('p')
+        description.className = 'lkn-fee-description'
+        description.textContent = blockDescription
+        body.appendChild(description)
       }
 
       var divider = document.createElement('div')
       divider.className = 'lkn-fee-card-divider'
-      header.appendChild(divider)
+      body.appendChild(divider)
 
-      td.insertBefore(header, td.firstChild)
-      th.style.display = 'none'
+      // 3. insere antes do campo, preservando o campo original
+      td.insertBefore(body, td.firstChild)
     }
 
     function lknFeePanelForRow (tr) {

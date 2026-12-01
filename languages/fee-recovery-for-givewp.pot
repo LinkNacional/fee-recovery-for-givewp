@@ -167,3 +167,27 @@ msgstr ""
 #: includes/class-fee-recovery-for-givewp.php:322
 msgid "Settings"
 msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Choose how the fee option will be offered to donors."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Amount in the store currency, for example 1.99."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Percentage applied over the donation amount, for example 2."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Use ## where the fee amount should appear."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Applies to the new donation form (Form 3.0)."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Applies to the legacy donation form."
+msgstr ""

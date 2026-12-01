@@ -148,6 +148,9 @@ final class Fee_Recovery_For_Givewp_Admin
             $settings[] = array(
                 'name' => __('Fee recovery', 'fee-recovery-for-givewp'),
                 'id' => 'lkn_fee_recovery_setting_field',
+                'attributes' => array(
+                    'block_sub_title' => __('Choose how the fee option will be offered to donors.', 'fee-recovery-for-givewp'),
+                ),
                 'desc' => __('Enable or disable the option to add the payment fee amount for the donor.', 'fee-recovery-for-givewp'),
                 'type' => 'radio',
                 'default' => 'disabled',
@@ -165,6 +168,9 @@ final class Fee_Recovery_For_Givewp_Admin
                 $settings[] = array(
                     'name' => __('Fixed fee', 'fee-recovery-for-givewp'),
                     'id' => 'lkn_fee_recovery_setting_field_fixed',
+                'attributes' => array(
+                    'block_sub_title' => __('Amount in the store currency, for example 1.99.', 'fee-recovery-for-givewp'),
+                ),
                     'desc' => __('Fixed fee to be added per donation.', 'fee-recovery-for-givewp'),
                     'type' => 'number',
                     'default' => 0,
@@ -173,6 +179,9 @@ final class Fee_Recovery_For_Givewp_Admin
                 $settings[] = array(
                     'name' => __('Percentage fee', 'fee-recovery-for-givewp'),
                     'id' => 'lkn_fee_recovery_setting_field_percent',
+                'attributes' => array(
+                    'block_sub_title' => __('Percentage applied over the donation amount, for example 2.', 'fee-recovery-for-givewp'),
+                ),
                     'desc' => __('Percentage fee to be added per donation.', 'fee-recovery-for-givewp'),
                     'type' => 'number',
                     'default' => 0,
@@ -182,6 +191,9 @@ final class Fee_Recovery_For_Givewp_Admin
             $settings[] = array(
                 'name' => __('Rate field description', 'fee-recovery-for-givewp'),
                 'id' => 'lkn_fee_recovery_setting_field_description',
+                'attributes' => array(
+                    'block_sub_title' => __('Use ## where the fee amount should appear.', 'fee-recovery-for-givewp'),
+                ),
                 'desc' => __('This description appears on the donation form, use "##" to add the fee amount.', 'fee-recovery-for-givewp'),
                 'type' => 'text',
                 'default' => __('Cover the payment fee?', 'fee-recovery-for-givewp'),
@@ -193,6 +205,9 @@ final class Fee_Recovery_For_Givewp_Admin
             $settings[] = array(
                 'name' => __('Visual Form Builder', 'fee-recovery-for-givewp'),
                 'id' => 'lkn_fee_recovery_vfb',
+                'attributes' => array(
+                    'block_sub_title' => __('Applies to the new donation form (Form 3.0).', 'fee-recovery-for-givewp'),
+                ),
                 'desc' => __('Enable or disable the option to add the payment fee amount to the donation amount in Form 3.0.', 'fee-recovery-for-givewp'),
                 'type' => 'radio',
                 'default' => 'disabled',
@@ -205,6 +220,9 @@ final class Fee_Recovery_For_Givewp_Admin
             $settings[] = array(
                 'name' => __('Legacy Form Builder', 'fee-recovery-for-givewp'),
                 'id' => 'lkn_fee_recovery_vfb_legacy',
+                'attributes' => array(
+                    'block_sub_title' => __('Applies to the legacy donation form.', 'fee-recovery-for-givewp'),
+                ),
                 'desc' => __('Enable or disable the option to add the payment fee amount to the donation amount in Legacy Form.', 'fee-recovery-for-givewp'),
                 'type' => 'radio',
                 'default' => 'enabled',
