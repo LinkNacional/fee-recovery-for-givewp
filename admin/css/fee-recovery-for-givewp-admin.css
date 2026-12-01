@@ -191,9 +191,11 @@
 /* ---------- Card lateral ---------- */
 
 .lkn-fee-card-container {
-    flex: 0 0 340px;
-    max-width: 340px;
-    min-width: 320px;
+    /* o sidebar acompanha a tela: 360px no piso e ate 520px em monitores
+       largos. Antes era 340px fixos e o texto de dentro quebrava demais. */
+    flex: 0 0 clamp(360px, 28%, 520px);
+    max-width: 520px;
+    min-width: 360px;
     position: sticky;
     top: 80px;
     align-self: flex-start;
@@ -503,7 +505,7 @@
 
 /* ---------- Responsivo ---------- */
 
-@media (max-width: 1225px) {
+@media (max-width: 1240px) {
     #lknFeeSettingsFlexContainer {
         flex-direction: column !important;
     }
