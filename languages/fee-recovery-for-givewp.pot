@@ -191,3 +191,27 @@ msgstr ""
 #: admin/class-fee-recovery-for-givewp-admin.php
 msgid "Applies to the legacy donation form."
 msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Recovery mode"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Fixed amount"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Percentage"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Field text"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Form 3.0"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Legacy form"
+msgstr ""

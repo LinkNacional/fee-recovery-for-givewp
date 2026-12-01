@@ -84,32 +84,6 @@
     display: none;
 }
 
-/* ---------- Título de seção de cada painel (padrão do PIX) ---------- */
-
-.lkn-fee-panel-heading {
-    display: none;
-}
-
-.lkn-fee-settings-container[data-lkn-active-panel="fee"] .lkn-fee-panel-heading[data-lkn-panel-heading="fee"],
-.lkn-fee-settings-container[data-lkn-active-panel="license"] .lkn-fee-panel-heading[data-lkn-panel-heading="license"],
-.lkn-fee-settings-container[data-lkn-active-panel="forms"] .lkn-fee-panel-heading[data-lkn-panel-heading="forms"] {
-    display: block;
-}
-
-.lkn-fee-panel-title {
-    color: #252323;
-    font-size: 22px;
-    font-weight: bold;
-    line-height: 1.3;
-    margin: 0 0 6px 0;
-}
-
-.lkn-fee-panel-heading hr {
-    border: none;
-    border-top: 1px solid rgb(204, 204, 204);
-    margin: 8px 0 16px 0;
-}
-
 /* ---------- Cabeçalho interno do card (padrão do PIX) ---------- */
 
 .lkn-fee-card-body {
@@ -131,10 +105,17 @@
     margin: 0;
 }
 
-.lkn-fee-subtitle p,
-.lkn-fee-description {
+.lkn-fee-subtitle p {
     color: rgb(60, 67, 74);
-    font-size: 13px;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0 4px;
+    line-height: 1.5;
+}
+
+.lkn-fee-description {
+    color: rgb(100, 105, 112);
+    font-size: 16px;
     font-weight: 400;
     margin: 0 4px;
     line-height: 1.5;
@@ -402,14 +383,14 @@
     border-radius: 5px;
     background-color: #e8f5e9;
     color: #2e7d32;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.55;
     box-sizing: border-box;
 }
 
 .lkn-fee-feature-icon {
     margin-right: 10px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.4;
     flex-shrink: 0;
 }
@@ -470,7 +451,7 @@
 
 .lkn-fee-promo-description {
     margin: 0 0 16px 0;
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.55;
     color: #fff;
 }

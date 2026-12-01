@@ -154,3 +154,27 @@ msgstr "Aplica-se ao novo formulário de doação (Form 3.0)."
 #: admin/class-fee-recovery-for-givewp-admin.php:218
 msgid "Applies to the legacy donation form."
 msgstr "Aplica-se ao formulário de doação legado."
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Recovery mode"
+msgstr "Modo de recuperação"
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Fixed amount"
+msgstr "Valor fixo"
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Percentage"
+msgstr "Percentual"
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Field text"
+msgstr "Texto do campo"
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Form 3.0"
+msgstr "Formulário 3.0"
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Legacy form"
+msgstr "Formulário legado"
