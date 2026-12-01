@@ -1,0 +1,18 @@
+# Arquivos que NAO devem ir no zip de producao do plugin.
+# Sem isso o Plugin Check acusa os arquivos de desenvolvimento (.github,
+# .vscode, .eslintrc, tests/) como se fossem parte do plugin.
+.github
+.vscode
+.devcontainer
+tests
+node_modules
+vendor
+.eslintrc.js
+phpunit.xml
+package.json
+package-lock.json
+.phpunit.result.cache
+CHANGELOG.md
+README.md
+.gitignore
+.distignore
