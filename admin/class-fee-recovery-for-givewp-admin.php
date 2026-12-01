@@ -53,6 +53,28 @@ final class Fee_Recovery_For_Givewp_Admin
     }
 
     /**
+     * Versao do asset para cache-busting.
+     *
+     * A versao do plugin so muda em release, entao editar apenas o CSS/JS
+     * deixava o navegador servindo o arquivo antigo (o ?ver continuava igual).
+     * Usar o filemtime garante que qualquer alteracao chegue na hora.
+     *
+     * @since 1.3.2
+     * @param string $relative_path Caminho do asset relativo ao diretorio admin.
+     * @return string
+     */
+    private function asset_version(string $relative_path): string
+    {
+        $file = plugin_dir_path(__FILE__) . ltrim($relative_path, '/');
+
+        if (is_readable($file)) {
+            return $this->version . '.' . filemtime($file);
+        }
+
+        return $this->version;
+    }
+
+    /**
      * Register the stylesheets for the admin area.
      *
      * @since    1.0.0
@@ -75,7 +97,7 @@ final class Fee_Recovery_For_Givewp_Admin
             return;
         }
 
-        wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/fee-recovery-for-givewp-admin.css', array(), $this->version, 'all');
+        wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/fee-recovery-for-givewp-admin.css', array(), $this->asset_version('css/fee-recovery-for-givewp-admin.css'), 'all');
     }
 
     /**
@@ -101,7 +123,7 @@ final class Fee_Recovery_For_Givewp_Admin
             return;
         }
 
-        wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/fee-recovery-for-givewp-admin.js', array('jquery'), $this->version, true);
+        wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/fee-recovery-for-givewp-admin.js', array('jquery'), $this->asset_version('js/fee-recovery-for-givewp-admin.js'), true);
         wp_localize_script($this->plugin_name, 'lknRecoveryFeeAdmin', array(
             'notice' => esc_html__('Get new features with', 'fee-recovery-for-givewp'),
             'sidebarCard' => $this->get_sidebar_card_html(),
