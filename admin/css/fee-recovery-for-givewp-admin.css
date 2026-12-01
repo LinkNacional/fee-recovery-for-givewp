@@ -191,11 +191,11 @@
 /* ---------- Card lateral ---------- */
 
 .lkn-fee-card-container {
-    /* 340px em telas menores e 380px a partir de ~1900px (20vw bate no teto).
-       Percentual do container estourava em telas largas; 20vw com teto fixo
-       mantem 380px tanto em 1920 quanto em 2560. */
-    flex: 0 0 clamp(340px, 20vw, 380px);
-    max-width: 380px;
+    /* 340px em telas menores e 400px a partir de ~1900px. 21vw atinge o teto
+       antes do 1920 (20vw daria 384px e nunca chegaria aos 400), entao 1920 e
+       2560 fecham iguais em 400px. */
+    flex: 0 0 clamp(340px, 21vw, 400px);
+    max-width: 400px;
     min-width: 340px;
     position: sticky;
     top: 80px;
