@@ -1,4 +1,8 @@
 <?php
+if (! defined('ABSPATH') && 'cli' !== PHP_SAPI) {
+    exit;
+}
+
 /**
  * Config do PHPUnit para o Fee Recovery.
  *
@@ -18,7 +22,7 @@ define('DB_HOST', 'localhost:/home/linknacional/.config/Local/run/uurWgWx2i/mysq
 define('DB_CHARSET', 'utf8');
 define('DB_COLLATE', '');
 
-define('WP_TESTS_DOMAIN', 'ambiente-dev.local');
+define('WP_TESTS_DOMAIN', 'example.org');
 define('WP_TESTS_EMAIL', 'admin@example.org');
 define('WP_TESTS_TITLE', 'Fee Recovery Test Suite');
 define('WP_DEBUG', true);
@@ -31,9 +35,9 @@ define('WP_PHP_BINARY', '/home/linknacional/coverage-dashboard/bin/php-local-sit
 // Mesmas constantes de caminho do site real: os plugins do LocalWP ficam
 // disponiveis para a suite (Give precisa existir).
 define('WP_CONTENT_DIR', '/home/linknacional/Local Sites/ambiente-dev/app/public/wp-content');
-define('WP_CONTENT_URL', 'https://ambiente-dev.local/wp-content');
+define('WP_CONTENT_URL', 'https://example.org/wp-content');
 define('WP_PLUGIN_DIR', '/home/linknacional/Local Sites/ambiente-dev/app/public/wp-content/plugins');
-define('WP_PLUGIN_URL', 'https://ambiente-dev.local/wp-content/plugins');
+define('WP_PLUGIN_URL', 'https://example.org/wp-content/plugins');
 
 foreach (['AUTH_KEY', 'SECURE_AUTH_KEY', 'LOGGED_IN_KEY', 'NONCE_KEY', 'AUTH_SALT', 'SECURE_AUTH_SALT', 'LOGGED_IN_SALT', 'NONCE_SALT'] as $k) {
     define($k, 'fee-recovery-test-salt');
