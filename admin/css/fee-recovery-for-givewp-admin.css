@@ -1,15 +1,288 @@
 /**
- * All of the CSS for your admin-specific functionality should be
- * included in this file.
+ * Estilos da tela de configuração do Fee Recovery for GiveWP.
+ *
+ * Adaptado do admin do Payment Gateway Pix for GiveWP: mesmas ideias visuais
+ * (linhas viram cards, card lateral escuro com links/suporte), porém escritas
+ * para a tabela única da seção "lkn-fee-recovery", que não usa
+ * give-setting-tab-header como a tela do Pix.
  */
+
+/* ---------- Layout geral (conteúdo + card lateral) ---------- */
+
+#lknFeeSettingsFlexContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 100%;
+    margin: 0;
+}
+
+.lkn-fee-settings-container {
+    flex: 1;
+    min-width: 0;
+    max-width: calc(100% - 390px);
+}
+
+/* ---------- Cada linha da tabela vira um card ---------- */
+
+.lkn-fee-settings-container .form-table {
+    margin-top: 0;
+}
+
+.lkn-fee-settings-container .form-table tr.lkn-fee-card-row {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 16px 0;
+    padding: 18px 22px;
+    background-color: #fff;
+    border: 1px solid rgb(223, 223, 223);
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.lkn-fee-settings-container .form-table tr.lkn-fee-card-row > th {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 8px 0;
+}
+
+.lkn-fee-settings-container .form-table tr.lkn-fee-card-row > th label {
+    font-size: 16px;
+    font-weight: 700;
+    color: rgb(18, 21, 25);
+}
+
+.lkn-fee-settings-container .form-table tr.lkn-fee-card-row > th p {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgb(100, 105, 112);
+    margin: 4px 0 0 0;
+}
+
+.lkn-fee-settings-container .form-table tr.lkn-fee-card-row > td {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+/* hr interno do Give some dentro do card */
+.lkn-fee-settings-container .form-table tr.lkn-fee-card-row + hr,
+.lkn-fee-settings-container .form-table hr {
+    display: none;
+}
+
+/* ---------- Controles ---------- */
+
+.lkn-fee-settings-container .give-input-field,
+.lkn-fee-settings-container select {
+    margin: 10px 0;
+    max-width: 420px;
+}
+
+.lkn-fee-settings-container fieldset ul {
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0 0 0;
+}
+
+.lkn-fee-settings-container fieldset ul li {
+    margin: 3px 0;
+}
+
+.lkn-fee-settings-container fieldset ul li label {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.lkn-fee-settings-container input[type="radio"]:checked {
+    position: relative;
+}
+
+.lkn-fee-settings-container input[type="radio"]:checked::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+}
+
+/* ---------- Aviso de recurso PRO ---------- */
+
 #lkn-fee-recovery-notice {
-    padding: 10px 5px;
+    padding: 10px 12px;
     background-color: #fcf9e8;
     color: #646970;
     border: solid 1px lightgrey;
     border-left-color: #dba617;
     border-left-width: 4px;
+    border-radius: 4px;
     font-size: 14px;
-    min-width: 625px;
-    margin-top: 10px;
+    margin: 0 0 16px 0;
+    box-sizing: border-box;
+}
+
+.lkn-fee-label-pro {
+    color: #ff0b0b;
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+/* ---------- Card lateral ---------- */
+
+.lkn-fee-card-container {
+    flex: 0 0 22%;
+    min-width: 320px;
+    position: sticky;
+    top: 80px;
+    align-self: flex-start;
+    box-sizing: border-box;
+}
+
+#lknFeeSideCard {
+    font-family: 'Inter', 'Roboto', sans-serif;
+    color: #fff;
+    width: 100%;
+    max-width: 370px;
+    height: fit-content;
+    background-color: #121519;
+    background-image: url('../images/backgroundCardRight.svg'), url('../images/backgroundCardLeft.svg');
+    background-position: right bottom, left top 15px;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 24px;
+    box-sizing: border-box;
+    gap: 22px;
+}
+
+#lknFeeSideCard a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#lknFeeSideCard a:hover {
+    opacity: 0.8;
+}
+
+.lkn-fee-card-logo-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lkn-fee-card-logo {
+    height: 25px;
+    width: auto;
+}
+
+.lkn-fee-card-version {
+    font-size: 10px;
+    margin: 0;
+    color: #c9ccd1;
+}
+
+.lkn-fee-card-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 6%;
+    padding-right: 20px;
+}
+
+.lkn-fee-link-column {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.lkn-fee-bullet {
+    color: #d1d838;
+    font-size: small;
+}
+
+.lkn-fee-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.lkn-fee-stars-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.lkn-fee-stars {
+    display: flex;
+    width: 100%;
+}
+
+.lkn-fee-star {
+    color: #dae300 !important;
+    font-size: 12px !important;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.lkn-fee-contact-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.lkn-fee-contact-icon {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1225px) {
+    #lknFeeSettingsFlexContainer {
+        flex-direction: column !important;
+    }
+
+    .lkn-fee-settings-container {
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    .lkn-fee-card-container {
+        order: 1;
+        position: relative !important;
+        top: auto !important;
+        min-width: 0;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    #lknFeeSideCard {
+        max-width: none !important;
+        width: 100%;
+    }
+}
+
+@media (max-width: 782px) {
+    #lknFeeSideCard {
+        padding: 16px !important;
+    }
+
+    .lkn-fee-settings-container .form-table tr.lkn-fee-card-row {
+        padding: 14px 16px;
+    }
 }

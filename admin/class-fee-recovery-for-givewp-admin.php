@@ -71,6 +71,10 @@ final class Fee_Recovery_For_Givewp_Admin
          * class.
          */
 
+        if (! $this->is_fee_recovery_settings_page()) {
+            return;
+        }
+
         wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/fee-recovery-for-givewp-admin.css', array(), $this->version, 'all');
     }
 
@@ -93,9 +97,14 @@ final class Fee_Recovery_For_Givewp_Admin
          * class.
          */
 
-        wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/fee-recovery-for-givewp-admin.js', array('jquery'), $this->version, false);
+        if (! $this->is_fee_recovery_settings_page()) {
+            return;
+        }
+
+        wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/fee-recovery-for-givewp-admin.js', array('jquery'), $this->version, true);
         wp_localize_script($this->plugin_name, 'lknRecoveryFeeAdmin', array(
             'notice' => esc_html__('Get new features with', 'fee-recovery-for-givewp'),
+            'sidebarCard' => $this->get_sidebar_card_html(),
         ));
     }
 
@@ -212,5 +221,29 @@ final class Fee_Recovery_For_Givewp_Admin
         }
 
         return $settings;
+    }
+
+    /**
+     * A tela de configuracao do Fee Recovery (aba General, secao lkn-fee-recovery).
+     */
+    private function is_fee_recovery_settings_page(): bool
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- leitura read-only para decidir enqueue.
+        $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- idem acima.
+        $section = isset($_GET['section']) ? sanitize_key(wp_unslash($_GET['section'])) : '';
+
+        return 'give-settings' === $page && 'lkn-fee-recovery' === $section;
+    }
+
+    /**
+     * HTML do card lateral, enviado ao JS via wp_localize_script.
+     */
+    private function get_sidebar_card_html(): string
+    {
+        ob_start();
+        include plugin_dir_path(__FILE__) . 'partials/fee-recovery-for-givewp-admin-sidebar-card.php';
+
+        return (string) ob_get_clean();
     }
 }
