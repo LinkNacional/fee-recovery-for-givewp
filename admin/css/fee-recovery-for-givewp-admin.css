@@ -28,6 +28,11 @@
 
 .lkn-fee-settings-container .form-table {
     margin-top: 0;
+    /* o wp-admin/Give limita a .form-table a 1260px. Em telas largas isso deixa
+       um vao vazio dentro da coluna e espreme os cards, entao a tabela precisa
+       acompanhar a largura da coluna. */
+    width: 100% !important;
+    max-width: none !important;
 }
 
 .lkn-fee-settings-container .form-table tr.lkn-fee-card-row {
