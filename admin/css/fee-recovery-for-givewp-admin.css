@@ -249,13 +249,28 @@
     gap: 6px;
 }
 
+.lkn-fee-card-logo-wrap {
+    display: flex;
+    align-self: flex-start;
+    max-width: 100%;
+    line-height: 0;
+}
+
 .lkn-fee-card-logo {
+    display: block;
     height: 25px;
     width: auto;
+    max-width: 100%;
+    /* proporcao original do arquivo (225x45) */
+    aspect-ratio: 225 / 45;
+    object-fit: contain;
+    align-self: flex-start;
+    flex: 0 0 auto;
 }
 
 .lkn-fee-card-version {
-    font-size: 10px;
+    font-size: 12px;
+    line-height: 1.45;
     margin: 0;
     color: #c9ccd1;
 }

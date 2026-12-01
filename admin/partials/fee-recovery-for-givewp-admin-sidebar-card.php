@@ -47,9 +47,11 @@ $feature_messages = array(
 <div class="lkn-fee-card-container">
     <div id="lknFeeSideCard">
         <div class="lkn-fee-card-logo-row">
-            <img src="<?php echo esc_url($plugin_url . 'admin/images/linkNacionalLogo.webp'); ?>"
-                 alt="<?php echo esc_attr__('Link Nacional', 'fee-recovery-for-givewp'); ?>"
-                 class="lkn-fee-card-logo">
+            <div class="lkn-fee-card-logo-wrap">
+                <img src="<?php echo esc_url($plugin_url . 'admin/images/linkNacionalLogo.webp'); ?>"
+                     alt="<?php echo esc_attr__('Link Nacional', 'fee-recovery-for-givewp'); ?>"
+                     class="lkn-fee-card-logo">
+            </div>
             <p class="lkn-fee-card-version"><?php echo esc_html($version); ?></p>
         </div>
 
