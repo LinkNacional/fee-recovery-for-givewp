@@ -24,6 +24,14 @@ jobs:
           find ./build -type f -exec chmod 0644 {} +
           find ./build -type d -exec chmod 0755 {} +
 
+      # O pacote leva apenas o .pot. O .po e o .mo sao insumo de traducao: ficam no
+      # Git e saem do zip (o wp.org entrega as traducoes pelo pacote de idioma).
+      - name: Strip translation sources from the package
+        run: |
+          rm -f ./build/${{ env.PLUGIN_NAME }}/languages/*.po
+          rm -f ./build/${{ env.PLUGIN_NAME }}/languages/*.po~
+          rm -f ./build/${{ env.PLUGIN_NAME }}/languages/*.mo
+
       - name: Deploy para WordPress.org
         uses: 10up/action-wordpress-plugin-deploy@stable
         env:
