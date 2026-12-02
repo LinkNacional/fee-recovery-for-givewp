@@ -1,0 +1,246 @@
+# Translation of Plugins - Fee recovery for GiveWP - Stable Readme (latest release) in Portuguese (Brazil)
+# This file is distributed under the same license as the Plugins - Fee recovery for GiveWP - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-02 12:20:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: pt_BR\n"
+"Project-Id-Version: Plugins - Fee recovery for GiveWP - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "Define a recovery fee for your donations forms, give the option to your donor cover you payment fees."
+msgstr "Define uma taxa de recuperação para seus formulários de doação e dá ao doador a opção de cobrir as taxas de pagamento."
+
+#. Plugin name.
+#, gp-priority: high
+msgid "Fee recovery for GiveWP"
+msgstr "Fee recovery for GiveWP"
+
+#. Found in description paragraph.
+msgid "The <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Fee recovery for GiveWP</a> plugin provides donors with the choice to cover the payment fees associated with their donations made through a donation form on the website. By using this plugin, website owners or non-profit organizations can offer an additional option to donors, allowing them to assume the processing expenses of the transaction."
+msgstr "O plugin <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Fee recovery for GiveWP</a> oferece aos doadores a opção de cobrir as taxas de pagamento associadas às suas doações feitas por meio de um formulário de doação no site. Ao utilizar este plugin, proprietários de sites ou organizações sem fins lucrativos podem oferecer uma opção adicional aos doadores, permitindo que assumam as despesas de processamento da transação."
+
+#. Found in description header.
+msgid "<strong>Key Features</strong>"
+msgstr "<strong>Principais recursos</strong>"
+
+#. Found in description list item.
+msgid "Fee Cover Option: The plugin adds an optional field to the donation form, enabling donors to decide whether they want to cover the payment processing fees or not;"
+msgstr "Opção de cobertura de taxas: o plugin adiciona um campo opcional ao formulário de doação, permitindo que os doadores decidam se querem ou não cobrir as taxas de processamento do pagamento;"
+
+#. Found in description list item.
+msgid "Transparent Fee Calculation: When donors choose to cover the fees, the plugin automatically calculates the exact amount required to cover the transaction costs, ensuring transparency and accurate calculations;"
+msgstr "Cálculo transparente da taxa: quando os doadores optam por cobrir as taxas, o plugin calcula automaticamente o valor exato necessário para cobrir os custos da transação, garantindo transparência e cálculos precisos;"
+
+#. Found in description list item.
+msgid "Customizable Messaging: Website owners can customize the messaging displayed to donors, explaining the purpose and benefits of the fee cover option;"
+msgstr "Mensagem personalizável: os proprietários do site podem personalizar a mensagem exibida aos doadores, explicando o propósito e os benefícios da opção de cobertura de taxas;"
+
+#. Found in description list item.
+msgid "Multiple Payment Gateways: The plugin is compatible with popular payment gateways, ensuring a seamless integration with the existing donation process."
+msgstr "Múltiplos meios de pagamento: o plugin é compatível com os meios de pagamento populares, garantindo uma integração perfeita com o processo de doação existente."
+
+#. Found in description paragraph.
+msgid "By integrating the <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Fee recovery for GiveWP</a> plugin into their <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a> site, organizations can empower donors with the choice to contribute more effectively, enabling them to support the cause with full transparency and control over the donation process."
+msgstr "Ao integrar o plugin <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Fee recovery for GiveWP</a> ao seu site <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a>, as organizações dão aos doadores a opção de contribuir de forma mais eficaz, permitindo que apoiem a causa com total transparência e controle sobre o processo de doação."
+
+#. Found in description header.
+msgid "<strong>Dependencies</strong>"
+msgstr "<strong>Dependências</strong>"
+
+#. Found in description paragraph.
+msgid "This plugin needs the <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> plugin to work."
+msgstr "Este plugin precisa do plugin <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> para funcionar."
+
+#. Found in description paragraph.
+msgid "Explore our other <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a> plugins for <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> at <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Link Nacional — GiveWP Solutions</a>."
+msgstr "Conheça nossos outros plugins <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a> para <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> em <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">Link Nacional — Soluções GiveWP</a>."
+
+#. Found in description header.
+msgid "<strong>User instructions</strong>"
+msgstr "<strong>Instruções de uso</strong>"
+
+#. Found in description list item.
+msgid "Go to <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a> settings menu;"
+msgstr "Acesse o menu de configurações do <a href=\"https://www.linknacional.com.br/wordpress/givewp/\">GiveWP</a>;"
+
+#. Found in description list item.
+msgid "Search for the tab 'fee recovery';"
+msgstr "Procure pela aba 'fee recovery';"
+
+#. Found in description list item.
+msgid "Define the fees and enable the plugin;"
+msgstr "Defina as taxas e ative o plugin;"
+
+#. Found in description list item.
+msgid "Save. And now the Fee recovery for GiveWP plugin is working in all donation forms."
+msgstr "Salve. Agora o plugin Fee recovery for GiveWP está funcionando em todos os formulários de doação."
+
+#. Found in installation list item.
+msgid "Upload <code>fee-recovery-for-givewp.zip</code> to the <code>/wp-content/plugins/</code> directory;"
+msgstr "Envie o arquivo <code>fee-recovery-for-givewp.zip</code> para o diretório <code>/wp-content/plugins/</code>;"
+
+#. Found in installation list item.
+msgid "Activate the plugin through the 'Plugins' menu in <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a>."
+msgstr "Ative o plugin pelo menu 'Plugins' do <a href=\"https://www.linknacional.com.br/wordpress/\">WordPress</a>."
+
+#. Found in faq header.
+msgid "Can I require the donor to cover the fees on donation?"
+msgstr "Posso exigir que o doador cubra as taxas da doação?"
+
+#. Found in faq paragraph.
+msgid "The donor can choose if it will cover the payment fees for the donation or not, the option to cover the fees for the payment is not a requirement."
+msgstr "O doador pode escolher se cobre ou não as taxas de pagamento da doação; cobrir as taxas não é obrigatório."
+
+#. Found in faq header.
+msgid "Is there a option to have different fees for each payment gateway?"
+msgstr "Existe a opção de ter taxas diferentes para cada meio de pagamento?"
+
+#. Found in faq paragraph.
+msgid "Not in the free version. We have this option and more in our Fee recovery PRO plugin, you can aquire it <a href=\"https://www.linknacional.com/contact/\">here</a>."
+msgstr "Não na versão gratuita. Temos essa opção e outras no plugin Fee recovery PRO, você pode adquiri-lo <a href=\"https://www.linknacional.com/contact/\">aqui</a>."
+
+#. Found in faq header.
+msgid "Can I define the fee option for each donation form?"
+msgstr "Posso definir a opção de taxa para cada formulário de doação?"
+
+#. Found in faq paragraph.
+msgid "Not in the free version.  We have this option and more in our Fee recovery PRO plugin, you can aquire it <a href=\"https://www.linknacional.com/contact/\">here</a>."
+msgstr "Não na versão gratuita. Temos essa opção e outras no plugin Fee recovery PRO, você pode adquiri-lo <a href=\"https://www.linknacional.com/contact/\">aqui</a>."
+
+#. Found in screenshot description.
+msgid "Configuration page"
+msgstr "Página de configuração"
+
+#. Found in screenshot description.
+msgid "Legacy template form recovery fee option"
+msgstr "Opção de taxa no formulário de modelo legado"
+
+#. Found in screenshot description.
+msgid "Multi-step template form recovery fee option"
+msgstr "Opção de taxa no formulário de modelo multi-etapas"
+
+#. Found in screenshot description.
+msgid "New template form recovery fee option"
+msgstr "Opção de taxa no novo modelo de formulário"
+
+#. Found in screenshot description.
+msgid "Donation summary"
+msgstr "Resumo da doação"
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>02/12/2026</strong>\n"
+"* Fix fee value not replacing the ## placeholder on Form 3.0;\n"
+"* Load the Form 3.0 script on the donation form iframe;\n"
+"* New settings screen with tabs, cards and field descriptions;\n"
+"* Align every input type to the card text;\n"
+"* Readme links point to Link Nacional pages instead of WordPress.org."
+msgstr ""
+"<strong>02/12/2026</strong>\n"
+"* Correção do valor da taxa que não substituía o marcador ## no Formulário 3.0;\n"
+"* Carregamento do script do Formulário 3.0 no iframe do formulário de doação;\n"
+"* Nova tela de configuração com abas, cards e descrições nos campos;\n"
+"* Alinhamento de todos os tipos de campo ao texto do card;\n"
+"* Os links do readme apontam para páginas da Link Nacional em vez do WordPress.org."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>14/04/2026</strong>\n"
+"* Change banners."
+msgstr ""
+"<strong>14/04/2026</strong>\n"
+"* Alteração dos banners."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>12/03/2026</strong>\n"
+"* Addition of icons and banners."
+msgstr ""
+"<strong>12/03/2026</strong>\n"
+"* Adição de ícones e banners."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>23/05/2025</strong>\n"
+"* Fix lagacy form and new form."
+msgstr ""
+"<strong>23/05/2025</strong>\n"
+"* Correção do formulário legado e do novo formulário."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>27/02/2025</strong>\n"
+"* Fix fee value in legacy forms."
+msgstr ""
+"<strong>27/02/2025</strong>\n"
+"* Correção do valor da taxa nos formulários legados."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>14/12/2024</strong>\n"
+"* Compatibility with 3.0.0 forms."
+msgstr ""
+"<strong>14/12/2024</strong>\n"
+"* Compatibilidade com os formulários 3.0.0."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>02/01/2024</strong>\n"
+"* Fix security issues with plugin;\n"
+"* Fix internationalization."
+msgstr ""
+"<strong>02/01/2024</strong>\n"
+"* Correção de problemas de segurança no plugin;\n"
+"* Correção da internacionalização."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>28/12/2023</strong>\n"
+"* Remove security vulnerabilities;\n"
+"* Compatibility with WordPress 6.4;\n"
+"* Update license with GPLv3."
+msgstr ""
+"<strong>28/12/2023</strong>\n"
+"* Remoção de vulnerabilidades de segurança;\n"
+"* Compatibilidade com o WordPress 6.4;\n"
+"* Atualização da licença para GPLv3."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>18/08/2023</strong>\n"
+"* Plugin percent fee option now accept float values;\n"
+"* After the checkbox is marked the total amount is updated with fees;\n"
+"* Dinamically change the currency symbol;\n"
+"* Adds compatibility with any currency;\n"
+"* Fixed a bug in fee calculation for numbers in the thousands."
+msgstr ""
+"<strong>18/08/2023</strong>\n"
+"* A opção de taxa percentual do plugin agora aceita valores decimais;\n"
+"* Após marcar a caixa de seleção, o valor total é atualizado com as taxas;\n"
+"* Alteração dinâmica do símbolo da moeda;\n"
+"* Compatibilidade com qualquer moeda;\n"
+"* Correção de um erro no cálculo da taxa para valores na casa dos milhares."
+
+#. Found in changelog paragraph.
+#, gp-priority: low
+msgid ""
+"<strong>21/07/2023</strong>\n"
+"* Plugin Launch."
+msgstr ""
+"<strong>21/07/2023</strong>\n"
+"* Lançamento do plugin."
