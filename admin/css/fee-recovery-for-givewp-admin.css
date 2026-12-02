@@ -136,7 +136,7 @@
 
 .lkn-fee-settings-container .give-input-field,
 .lkn-fee-settings-container select {
-    margin: 10px 0;
+    margin: 10px 0 10px 4px;
     max-width: 420px;
 }
 
