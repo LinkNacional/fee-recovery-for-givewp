@@ -178,3 +178,27 @@ msgstr "Formulário 3.0"
 #: admin/class-fee-recovery-for-givewp-admin.php
 msgid "Legacy form"
 msgstr "Formulário legado"
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Global applies the fee to every donation form. The options by payment method and by form require the PRO version."
+msgstr "Global aplica a taxa em todos os formulários de doação. As opções por método de pagamento e por formulário exigem a versão PRO."
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Use a dot (.) for decimals. Set to 0 to disable the fixed fee."
+msgstr "Use ponto (.) para decimais. Defina como 0 para desativar a taxa fixa."
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Use a dot (.) for decimals. Set to 0 to disable the percentage fee."
+msgstr "Use ponto (.) para decimais. Defina como 0 para desativar a taxa percentual."
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Example: Cover the payment fee of ##. The donor sees this text on the donation form."
+msgstr "Exemplo: Cobrir a taxa de ##. O doador vê este texto no formulário de doação."
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "The fee is added to the donation total only after the donor opts in."
+msgstr "A taxa só é somada ao total da doação depois que o doador aceita."
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Does not affect Form 3.0 forms. Disable it if your site only uses the new form."
+msgstr "Não afeta formulários 3.0. Desative se o site usa apenas o formulário novo."

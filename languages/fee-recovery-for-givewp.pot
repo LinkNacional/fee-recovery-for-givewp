@@ -215,3 +215,27 @@ msgstr ""
 #: admin/class-fee-recovery-for-givewp-admin.php
 msgid "Legacy form"
 msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Global applies the fee to every donation form. The options by payment method and by form require the PRO version."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Use a dot (.) for decimals. Set to 0 to disable the fixed fee."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Use a dot (.) for decimals. Set to 0 to disable the percentage fee."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Example: Cover the payment fee of ##. The donor sees this text on the donation form."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "The fee is added to the donation total only after the donor opts in."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php
+msgid "Does not affect Form 3.0 forms. Disable it if your site only uses the new form."
+msgstr ""
