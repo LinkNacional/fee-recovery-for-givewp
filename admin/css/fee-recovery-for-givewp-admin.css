@@ -134,8 +134,20 @@
 
 /* ---------- Controles ---------- */
 
+/* Todo controle do card comeca no mesmo x dos textos (4px):
+   fieldset e ul do Give/WP trazem padding e margem proprios, entao sao
+   zerados e o deslocamento fica numa unica regra por controle. */
+.lkn-fee-settings-container fieldset {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
 .lkn-fee-settings-container .give-input-field,
-.lkn-fee-settings-container select {
+.lkn-fee-settings-container td > select,
+.lkn-fee-settings-container td > textarea,
+.lkn-fee-settings-container td > input[type="checkbox"],
+.lkn-fee-settings-container td > input[type="radio"] {
     margin: 10px 0 10px 4px;
     max-width: 420px;
 }
@@ -143,7 +155,8 @@
 .lkn-fee-settings-container fieldset ul {
     display: flex;
     flex-direction: column;
-    margin: 8px 0 0 0;
+    margin: 8px 0 0 4px;
+    padding: 0;
 }
 
 .lkn-fee-settings-container fieldset ul li {
