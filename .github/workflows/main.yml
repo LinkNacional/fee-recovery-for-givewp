@@ -87,3 +87,8 @@ jobs:
         draft: true
         tag: ${{ steps.tag_version.outputs.new_tag }}
         name: Release ${{ steps.tag_version.outputs.new_tag }}
+        # O corpo do PR que fechou a release ja vem preenchido com os
+        # metadados do plugin e o resumo da versao. Bloco literal para
+        # preservar as quebras de linha do markdown.
+        body: |
+          ${{ github.event.pull_request.body }}
