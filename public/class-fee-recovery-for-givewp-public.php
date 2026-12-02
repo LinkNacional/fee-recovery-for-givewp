@@ -126,6 +126,29 @@ final class Fee_Recovery_For_Givewp_Public
 
             $enabledFee = give_get_option('lkn_fee_recovery_setting_field', 'disabled');
 
+            // O script da Form 3.0 precisa da pagina do formulario, nao do
+            // hook do schema: aquele dispara na requisicao REST e o
+            // wp_enqueue_script nao chega ao HTML.
+            if ('disabled' !== $enabledFeeNewForm) {
+                $description = give_get_option('lkn_fee_recovery_setting_field_description', __('Cover the payment fee?', 'fee-recovery-for-givewp'));
+
+                wp_enqueue_script(
+                    'lkn-fee-recovery-new-form',
+                    plugin_dir_url(__FILE__) . 'js/fee-recovery-for-givewp-new-form.js',
+                    array(),
+                    $this->version,
+                    true
+                );
+
+                wp_localize_script('lkn-fee-recovery-new-form', 'varsPhp', array(
+                    'description' => $description,
+                    'feeValue' => $feeValue,
+                    'feeValuePercent' => $feeValuePercent,
+                    'enabledFee' => $enabledFeeNewForm,
+                    'currency' => give_currency_symbol(give_get_currency()),
+                ));
+            }
+
             if ('global' === $enabledFee) {
                 $form_id = get_the_ID();
                 $is_legacy_form = give_get_meta($form_id, '_give_form_template', 'newForm');

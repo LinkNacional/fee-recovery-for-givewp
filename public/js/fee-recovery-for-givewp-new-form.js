@@ -3,6 +3,69 @@ document.addEventListener('DOMContentLoaded', function () {
     const feeValue = parseFloat(varsPhp.feeValue)
     const feeValuePercent = parseFloat(varsPhp.feeValuePercent)
 
+    // Formata o valor da taxa na moeda do formulario.
+    function formatarTaxa(amountValue) {
+        const currencyInput = document.querySelector('input[name="currency"]')
+        const currency = currencyInput ? currencyInput.value : 'BRL'
+        const feeRecoveryValue = amountValue * feeValuePercent + feeValue
+
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: currency }).format(feeRecoveryValue)
+    }
+
+    // Troca o ## do texto do checkbox pelo valor da taxa. O texto original eh
+    // preservado em data-lkn-template para nao acumular substituicoes.
+    function labelDoCheckbox() {
+        const wrapper = document.querySelector('.givewp-fields-checkbox-lkn_fee_recovery_enabled')
+        if (!wrapper) {
+            return null
+        }
+
+        // O Give renderiza o texto em .givewp-fields__label-text; o fallback
+        // cobre templates que usam outro span.
+        return wrapper.querySelector('label .givewp-fields__label-text') || wrapper.querySelector('label span')
+    }
+
+    function atualizarLabelTaxa() {
+        const label = labelDoCheckbox()
+        const hiddenInput = document.querySelector('input[name="amount"]')
+
+        if (!label || !hiddenInput) {
+            return
+        }
+
+        // O React pode recriar o no; nesse caso o data-attribute se perde e o
+        // template volta a ser o texto recem-renderizado (que traz o ##).
+        if (!label.dataset.lknTemplate || label.dataset.lknTemplate.indexOf('##') === -1) {
+            label.dataset.lknTemplate = label.textContent
+        }
+
+        const template = label.dataset.lknTemplate
+        const amountValue = parseFloat(hiddenInput.value) || 0
+        const taxaLegivel = formatarTaxa(amountValue)
+
+        const texto = template.indexOf('##') !== -1
+            ? template.replaceAll('##', taxaLegivel)
+            : template
+
+        if (label.textContent !== texto) {
+            label.textContent = texto
+        }
+    }
+
+    // O valor pode mudar por botoes de valor, digitacao ou re-render do React:
+    // reaplica sempre que o texto do card mudar de volta para o template.
+    function observarLabelTaxa() {
+        const aplicar = () => atualizarLabelTaxa()
+
+        document.addEventListener('input', aplicar, true)
+        document.addEventListener('change', aplicar, true)
+        document.addEventListener('click', aplicar, true)
+
+        const observer = new MutationObserver(aplicar)
+        const alvo = document.querySelector('.givewp-donation-form') || document.body
+        observer.observe(alvo, { childList: true, subtree: true, characterData: true })
+    }
+
     // Função para atualizar o valor da taxa de recuperação
     function atualizarTaxaDeRecuperacao() {
         const hiddenInput = document.querySelector('input[name="amount"]')
@@ -36,6 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             lastElement.textContent = feeTotal
             atualizarTaxaDeRecuperacao()
+            atualizarLabelTaxa()
         }
     }
 
@@ -97,6 +161,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Inicializa ao carregar o DOM
     inicializar()
+    atualizarLabelTaxa()
+    observarLabelTaxa()
 
     // Listener para o checkbox de recuperação de taxa
     const checkbox = document.querySelector("input[name='lkn_fee_recovery_enabled']")
