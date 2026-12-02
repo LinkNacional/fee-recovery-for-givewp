@@ -5,7 +5,7 @@ Tags: fee, donation, givewp, form, recover
 Requires at least: 5.0
 Requires PHP: 8.0
 Tested up to: 6.8
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,13 @@ Not in the free version.  We have this option and more in our Fee recovery PRO p
 5. Donation summary
 
 == Changelog ==
+= 1.3.3 =
+**02/12/2026**
+* Fix fee value not replacing the ## placeholder on Form 3.0;
+* Load the Form 3.0 script on the donation form iframe;
+* New settings screen with tabs, cards and field descriptions;
+* Align every input type to the card text;
+
 = 1.3.2 =
 **14/04/2026**
 * Change banners.

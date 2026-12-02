@@ -1,3 +1,9 @@
+# 1.3.3 - 02/12/2026
+* Fix fee value not replacing the ## placeholder on Form 3.0;
+* Load the Form 3.0 script on the donation form iframe;
+* New settings screen with tabs, cards and field descriptions;
+* Align every input type to the card text.
+
 # 1.3.2 - 14/04/2026
 * Change banners.
 
