@@ -87,20 +87,21 @@
         body.appendChild(subtitle)
       }
 
-      // ordem do PIX: titulo -> subtitulo -> divisor -> descricao (abaixo do titulo)
+      // ordem: titulo -> subtitulo -> divisor -> campo -> descricao
       var divider = document.createElement('div')
       divider.className = 'lkn-fee-card-divider'
       body.appendChild(divider)
 
+      // 3. insere antes do campo, preservando o campo original
+      td.insertBefore(body, td.firstChild)
+
+      // 4. a descricao vai DEPOIS do campo, no fim do card
       if (blockDescription) {
         var description = document.createElement('p')
         description.className = 'lkn-fee-description'
         description.textContent = blockDescription
-        body.appendChild(description)
+        td.appendChild(description)
       }
-
-      // 3. insere antes do campo, preservando o campo original
-      td.insertBefore(body, td.firstChild)
     }
 
     function lknFeePanelForRow (tr) {
