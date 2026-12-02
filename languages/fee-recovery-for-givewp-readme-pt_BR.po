@@ -141,14 +141,16 @@ msgid ""
 "* Load the Form 3.0 script on the donation form iframe;\n"
 "* New settings screen with tabs, cards and field descriptions;\n"
 "* Align every input type to the card text;\n"
-"* Readme links point to Link Nacional pages instead of WordPress.org."
+"* Readme links point to Link Nacional pages instead of WordPress.org;\n"
+"* Keep the text domain constant so PRO versions up to 1.1.1 keep working."
 msgstr ""
 "<strong>02/12/2026</strong>\n"
 "* Correção do valor da taxa que não substituía o marcador ## no Formulário 3.0;\n"
 "* Carregamento do script do Formulário 3.0 no iframe do formulário de doação;\n"
 "* Nova tela de configuração com abas, cards e descrições nos campos;\n"
 "* Alinhamento de todos os tipos de campo ao texto do card;\n"
-"* Os links do readme apontam para páginas da Link Nacional em vez do WordPress.org."
+"* Os links do readme apontam para páginas da Link Nacional em vez do WordPress.org;\n"
+"* Mantém a constante de domínio de texto para as versões do PRO até a 1.1.1 continuarem funcionando."
 
 #. Found in changelog paragraph.
 #, gp-priority: low

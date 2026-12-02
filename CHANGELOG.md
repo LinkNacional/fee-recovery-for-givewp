@@ -3,7 +3,8 @@
 * Load the Form 3.0 script on the donation form iframe;
 * New settings screen with tabs, cards and field descriptions;
 * Align every input type to the card text;
-* Readme links point to Link Nacional pages instead of WordPress.org.
+* Readme links point to Link Nacional pages instead of WordPress.org;
+* Keep the text domain constant so PRO versions up to 1.1.1 keep working.
 
 # 1.3.2 - 14/04/2026
 * Change banners.
