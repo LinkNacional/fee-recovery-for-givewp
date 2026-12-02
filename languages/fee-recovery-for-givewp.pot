@@ -1,148 +1,258 @@
-# Blank WordPress Pot
-# Copyright 2014 ...
-# This file is distributed under the GNU General Public License v3 or later.
-#, fuzzy
+# Copyright (C) 2026 Link Nacional
+# This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: fee-"
-"recovery-for-givewp\n"
-"Report-Msgid-Bugs-To: "
-"Translator Name "
-"<translations@example."
-"com>\n"
-"POT-Creation-Date: "
-"2024-12-09 13:06-0300\n"
-"PO-Revision-Date: \n"
-"Last-Translator: Your "
-"Name <you@example.com>\n"
-"Language-Team: Your Team "
-"<translations@example."
-"com>\n"
-"Language: en_US\n"
+"Project-Id-Version: Fee recovery for GiveWP 1.3.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fee-recovery-for-givewp\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/"
-"plain; charset=UTF-8\n"
-"Content-Transfer-"
-"Encoding: 8bit\n"
-"Plural-Forms: "
-"nplurals=2; plural=n != "
-"1;\n"
-"X-Textdomain-Support: "
-"yesX-Generator: Poedit "
-"1.6.4\n"
-"X-Poedit-SourceCharset: "
-"UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;esc_html_e;"
-"esc_html_x:1,2c;"
-"esc_html__;esc_attr_e;"
-"esc_attr_x:1,2c;"
-"esc_attr__;_ex:1,2c;"
-"_nx:4c,1,2;"
-"_nx_noop:4c,1,2;_x:1,2c;"
-"_n:1,2;_n_noop:1,2;"
-"__ngettext:1,2;"
-"__ngettext_noop:1,2;_c,"
-"_nc:4c,1,2\n"
-"X-Poedit-Basepath: ..\n"
-"X-Generator: Poedit "
-"3.4.2\n"
-"X-Poedit-"
-"SearchPath-0: .\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02T15:10:37+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: fee-recovery-for-givewp\n"
 
-#: admin/class-fee-recovery-for-givewp-admin.php:94
-msgid ""
-"Get new features with"
+#. Plugin Name of the plugin
+#: fee-recovery-for-givewp.php
+msgid "Fee recovery for GiveWP"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:108
-#: admin/class-fee-recovery-for-givewp-admin.php:134
+#. Plugin URI of the plugin
+#: fee-recovery-for-givewp.php
+msgid "https://wordpress.org/plugins/fee-recovery-for-givewp"
+msgstr ""
+
+#. Description of the plugin
+#: fee-recovery-for-givewp.php
+msgid "Add donor option to cover payment expenses"
+msgstr ""
+
+#. Author of the plugin
+#: fee-recovery-for-givewp.php
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:52
+msgid "Link Nacional"
+msgstr ""
+
+#. Author URI of the plugin
+#: fee-recovery-for-givewp.php
+msgid "https://www.linknacional.com/wordpress/"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:128
+msgid "Get new features with"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:144
+#: admin/class-fee-recovery-for-givewp-admin.php:171
 msgid "Fee recovery"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:136
-msgid ""
-"Enable or disable the "
-"option to add the "
-"payment fee amount for "
-"the donor."
+#: admin/class-fee-recovery-for-givewp-admin.php:174
+msgid "Recovery mode"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:140
+#: admin/class-fee-recovery-for-givewp-admin.php:175
+msgid "Choose how the fee option will be offered to donors."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:176
+msgid "Global applies the fee to every donation form. The options by payment method and by form require the PRO version."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:178
+msgid "Enable or disable the option to add the payment fee amount for the donor."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:182
 msgid "Global"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:141
+#: admin/class-fee-recovery-for-givewp-admin.php:183
 msgid "By payment method"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:142
+#: admin/class-fee-recovery-for-givewp-admin.php:184
 msgid "By form"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:143
+#: admin/class-fee-recovery-for-givewp-admin.php:185
 msgid "Disable"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:151
+#: admin/class-fee-recovery-for-givewp-admin.php:193
 msgid "Fixed fee"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:153
-msgid ""
-"Fixed fee to be added "
-"per donation."
+#: admin/class-fee-recovery-for-givewp-admin.php:196
+msgid "Fixed amount"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:159
+#: admin/class-fee-recovery-for-givewp-admin.php:197
+msgid "Amount in the store currency, for example 1.99."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:198
+msgid "Use a dot (.) for decimals. Set to 0 to disable the fixed fee."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:200
+msgid "Fixed fee to be added per donation."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:206
 msgid "Percentage fee"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:161
-msgid ""
-"Percentage fee to be "
-"added per donation."
+#: admin/class-fee-recovery-for-givewp-admin.php:209
+msgid "Percentage"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:168
-msgid ""
-"Rate field description"
+#: admin/class-fee-recovery-for-givewp-admin.php:210
+msgid "Percentage applied over the donation amount, for example 2."
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:170
-msgid ""
-"This description appears "
-"on the donation form, "
-"use \"##\" to add the "
-"fee amount."
+#: admin/class-fee-recovery-for-givewp-admin.php:211
+msgid "Use a dot (.) for decimals. Set to 0 to disable the percentage fee."
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:172
+#: admin/class-fee-recovery-for-givewp-admin.php:213
+msgid "Percentage fee to be added per donation."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:220
+msgid "Rate field description"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:223
+msgid "Field text"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:224
+msgid "Use ## where the fee amount should appear."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:225
+msgid "Example: Cover the payment fee of ##. The donor sees this text on the donation form."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:227
+msgid "This description appears on the donation form, use \"##\" to add the fee amount."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:229
 #: includes/class-fee-recovery-for-givewp.php:270
-#: public/class-fee-recovery-for-givewp-public.php:132
-msgid ""
-"Cover the payment fee?"
+#: public/class-fee-recovery-for-givewp-public.php:178
+#: public/class-fee-recovery-for-givewp-public.php:203
+msgid "Cover the payment fee?"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:179
+#: admin/class-fee-recovery-for-givewp-admin.php:236
 msgid "Visual Form Builder"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:181
-msgid ""
-"Enable or disable the "
-"option to add the "
-"payment fee amount to "
-"the donation amount in "
-"Form 3.0."
+#: admin/class-fee-recovery-for-givewp-admin.php:239
+msgid "Form 3.0"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:185
+#: admin/class-fee-recovery-for-givewp-admin.php:240
+msgid "Applies to the new donation form (Form 3.0)."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:241
+msgid "The fee is added to the donation total only after the donor opts in."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:243
+msgid "Enable or disable the option to add the payment fee amount to the donation amount in Form 3.0."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:247
+#: admin/class-fee-recovery-for-givewp-admin.php:264
 msgid "Enabled"
 msgstr ""
 
-#: admin/class-fee-recovery-for-givewp-admin.php:186
+#: admin/class-fee-recovery-for-givewp-admin.php:248
+#: admin/class-fee-recovery-for-givewp-admin.php:265
 msgid "Disabled"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:253
+msgid "Legacy Form Builder"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:256
+msgid "Legacy form"
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:257
+msgid "Applies to the legacy donation form."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:258
+msgid "Does not affect Form 3.0 forms. Disable it if your site only uses the new form."
+msgstr ""
+
+#: admin/class-fee-recovery-for-givewp-admin.php:260
+msgid "Enable or disable the option to add the payment fee amount to the donation amount in Legacy Form."
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:34
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:38
+msgid "NOVO:"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:35
+msgid "Taxa por formulário e por método de pagamento, exclusivo da versão PRO."
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:39
+msgid "Compatível com o novo formulário de doação 3.0 do GiveWP."
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:42
+msgid "ATUALIZADO:"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:43
+msgid "Cálculo da taxa corrigido nos formulários legacy, com suporte a valores decimais e qualquer moeda."
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:61
+msgid "Documentação"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:64
+msgid "Hospedagem"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:69
+msgid "Plugins WP"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:72
+msgid "Suporte WP"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:81
+msgid "Avaliar o plugin"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:119
+msgid "Turbine o GiveWP com Plugins"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:122
+msgid "Leve suas doações para o próximo nível com soluções completas. Aceite PagSeguro, Mercado Pago, Criptomoedas e PIX. Ofereça suporte a multimoedas e muito mais, tudo integrado diretamente ao seu WordPress!"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:128
+msgid "Suporte"
+msgstr ""
+
+#: admin/partials/fee-recovery-for-givewp-admin-sidebar-card.php:133
+msgid "Saiba mais"
 msgstr ""
 
 #: includes/class-fee-recovery-for-givewp-activator.php:58
@@ -158,84 +268,14 @@ msgid "GiveWP"
 msgstr ""
 
 #: includes/class-fee-recovery-for-givewp-activator.php:62
-msgid ""
-"installed and active for "
-"Fee recovery for GiveWP "
-"to activate"
+msgid "installed and active for Fee recovery for GiveWP to activate"
 msgstr ""
 
-#: includes/class-fee-recovery-for-givewp.php:322
+#: includes/class-fee-recovery-for-givewp.php:313
+#: includes/class-fee-recovery-for-givewp.php:338
+msgid "The donation amount must be greater than zero."
+msgstr ""
+
+#: includes/class-fee-recovery-for-givewp.php:380
 msgid "Settings"
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Choose how the fee option will be offered to donors."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Amount in the store currency, for example 1.99."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Percentage applied over the donation amount, for example 2."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Use ## where the fee amount should appear."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Applies to the new donation form (Form 3.0)."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Applies to the legacy donation form."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Recovery mode"
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Fixed amount"
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Percentage"
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Field text"
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Form 3.0"
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Legacy form"
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Global applies the fee to every donation form. The options by payment method and by form require the PRO version."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Use a dot (.) for decimals. Set to 0 to disable the fixed fee."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Use a dot (.) for decimals. Set to 0 to disable the percentage fee."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Example: Cover the payment fee of ##. The donor sees this text on the donation form."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "The fee is added to the donation total only after the donor opts in."
-msgstr ""
-
-#: admin/class-fee-recovery-for-givewp-admin.php
-msgid "Does not affect Form 3.0 forms. Disable it if your site only uses the new form."
 msgstr ""
