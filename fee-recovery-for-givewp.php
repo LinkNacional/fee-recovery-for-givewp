@@ -35,7 +35,19 @@ if (! defined('ABSPATH')) {
  * Rename this for your plugin and update it as you release new versions.
  */
 define('FEE_RECOVERY_FOR_GIVEWP_VERSION', '1.3.3');
+
 define('FEE_RECOVERY_FOR_GIVEWP_BASENAME', plugin_basename(__FILE__));
+
+/*
+ * Compatibilidade com o PRO ate a 1.1.1.
+ *
+ * A constante foi removida deste plugin na v1.1.2 (commit 0d35ed8), mas o PRO
+ * publicado continua lendo ela em 4 chamadas de __()/esc_html_e(). Em PHP 8
+ * constante indefinida e Error fatal, e a pagina de doacao morre quando o
+ * administrador atualiza o FREE pelo wp.org e deixa o PRO para depois.
+ * O valor e o mesmo que era definido ate a v1.1.1.
+ */
+define('FEE_RECOVERY_FOR_GIVEWP_TEXT_DOMAIN', 'fee-recovery-for-givewp');
 define("FEE_RECOVERY_FOR_GIVEWP_URL", plugin_dir_url(__FILE__));
 define("FEE_RECOVERY_FOR_GIVEWP_DIR", plugin_dir_path(__FILE__));
 
