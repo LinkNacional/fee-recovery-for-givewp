@@ -3,57 +3,105 @@ document.addEventListener('DOMContentLoaded', function () {
     const feeValue = parseFloat(varsPhp.feeValue)
     const feeValuePercent = parseFloat(varsPhp.feeValuePercent)
 
-    // Formata o valor da taxa na moeda do formulario.
-    function formatarTaxa(amountValue) {
-        const currencyInput = document.querySelector('input[name="currency"]')
-        const currency = currencyInput ? currencyInput.value : 'BRL'
-        const feeRecoveryValue = amountValue * feeValuePercent + feeValue
+    // Moeda do formulario. Na Form 3.0 nao existe input[name="currency"]: a
+    // moeda vive no estado do React. Ler sem guarda derrubava o script inteiro
+    // (TypeError em .value), e por isso nem o ## nem o resumo eram atualizados.
+    function moedaAtual() {
+        const campo = document.querySelector('input[name="currency"], select[name="currency"]')
+        const valor = campo && campo.value ? campo.value.trim() : ''
 
-        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: currency }).format(feeRecoveryValue)
+        // Aceita codigo ISO (BRL) e simbolo (R$).
+        if (/^[A-Za-z]{3}$/.test(valor)) {
+            return valor.toUpperCase()
+        }
+
+        return 'BRL'
     }
 
-    // Troca o ## do texto do checkbox pelo valor da taxa. O texto original eh
-    // preservado em data-lkn-template para nao acumular substituicoes.
-    function labelDoCheckbox() {
-        const wrapper = document.querySelector('.givewp-fields-checkbox-lkn_fee_recovery_enabled')
-        if (!wrapper) {
+    // Formata o valor da taxa na moeda do formulario.
+    function formatarTaxa(amountValue) {
+        const feeRecoveryValue = amountValue * feeValuePercent + feeValue
+
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: moedaAtual() }).format(feeRecoveryValue)
+    }
+
+    // Valor base da doacao. O hidden name="amount" e a fonte oficial; os outros
+    // seletores cobrem templates/etapas em que ele ainda nao foi montado.
+    function valorDaDoacao() {
+        const seletores = ['input[name="amount"]', '#amount-custom', 'input[name="amount-custom"]', '#give-amount']
+
+        for (const seletor of seletores) {
+            const campo = document.querySelector(seletor)
+            if (!campo || campo.value === '') {
+                continue
+            }
+
+            const valor = parseFloat(String(campo.value).replace(',', '.'))
+            if (!isNaN(valor)) {
+                return valor
+            }
+        }
+
+        return null
+    }
+
+    // Raiz do texto do checkbox. A classe do NodeWrapper muda de template para
+    // template, entao o fallback sobe a partir do proprio input.
+    function raizDoCheckbox() {
+        const input = document.querySelector('input[name="lkn_fee_recovery_enabled"]')
+        if (!input) {
             return null
         }
 
-        // O Give renderiza o texto em .givewp-fields__label-text; o fallback
-        // cobre templates que usam outro span.
-        return wrapper.querySelector('label .givewp-fields__label-text') || wrapper.querySelector('label span')
+        return input.closest('.givewp-fields-checkbox-lkn_fee_recovery_enabled') ||
+            input.closest('label') ||
+            input.parentElement
     }
 
-    function atualizarLabelTaxa() {
-        const label = labelDoCheckbox()
-        const hiddenInput = document.querySelector('input[name="amount"]')
+    // Texto original de cada no, para nao acumular substituicoes.
+    const textosOriginais = new WeakMap()
 
-        if (!label || !hiddenInput) {
+    // Troca o ## do texto do checkbox pelo valor da taxa, em qualquer no de
+    // texto (span, div, strong, texto solto). Nao usa innerHTML: o input
+    // dentro do label continua intacto.
+    function atualizarLabelTaxa() {
+        const raiz = raizDoCheckbox()
+        if (!raiz) {
             return
         }
 
-        // O React pode recriar o no; nesse caso o data-attribute se perde e o
-        // template volta a ser o texto recem-renderizado (que traz o ##).
-        if (!label.dataset.lknTemplate || label.dataset.lknTemplate.indexOf('##') === -1) {
-            label.dataset.lknTemplate = label.textContent
+        const amountValue = valorDaDoacao()
+        if (amountValue === null) {
+            return
         }
 
-        const template = label.dataset.lknTemplate
-        const amountValue = parseFloat(hiddenInput.value) || 0
         const taxaLegivel = formatarTaxa(amountValue)
+        const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null)
+        let no = walker.nextNode()
 
-        const texto = template.indexOf('##') !== -1
-            ? template.replaceAll('##', taxaLegivel)
-            : template
+        while (no) {
+            let base = textosOriginais.get(no)
 
-        if (label.textContent !== texto) {
-            label.textContent = texto
+            if (base === undefined) {
+                if (no.nodeValue.indexOf('##') === -1) {
+                    no = walker.nextNode()
+                    continue
+                }
+
+                base = no.nodeValue
+                textosOriginais.set(no, base)
+            }
+
+            const novo = base.replaceAll('##', taxaLegivel)
+            if (no.nodeValue !== novo) {
+                no.nodeValue = novo
+            }
+
+            no = walker.nextNode()
         }
     }
 
-    // O valor pode mudar por botoes de valor, digitacao ou re-render do React:
-    // reaplica sempre que o texto do card mudar de volta para o template.
+    // O valor pode mudar por botoes de valor, digitacao ou re-render do React.
     function observarLabelTaxa() {
         const aplicar = () => atualizarLabelTaxa()
 
@@ -68,36 +116,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Função para atualizar o valor da taxa de recuperação
     function atualizarTaxaDeRecuperacao() {
-        const hiddenInput = document.querySelector('input[name="amount"]')
         const feeRecoveryElement = document.querySelector('#fee-recovery .givewp-elements-donationSummary__list__item__value')
 
-        if (hiddenInput && feeRecoveryElement) {
-            const amountValue = parseFloat(hiddenInput.value)
+        if (feeRecoveryElement) {
+            const amountValue = valorDaDoacao()
+            if (amountValue === null) {
+                return
+            }
+
             const feeRecoveryValue = (amountValue * feeValuePercent + feeValue).toFixed(2)
 
-            const currencySymbol = document.querySelector('input[name="currency"]');
-            const feeTotal = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: currencySymbol.value }).format(feeRecoveryValue)
-
-            feeRecoveryElement.textContent = feeTotal
+            feeRecoveryElement.textContent = new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: moedaAtual()
+            }).format(feeRecoveryValue)
         }
     }
 
     // Função para atualizar os textos dos elementos de doação
     function atualizarTextos(checked) {
         const elements = document.querySelectorAll('.givewp-elements-donationSummary__list__item__value')
-        const hiddenInput = document.querySelector('input[name="amount"]')
+        const amountValue = valorDaDoacao()
 
-        if (elements.length > 0 && hiddenInput) {
+        if (elements.length > 0 && amountValue !== null) {
             const lastElement = elements[elements.length - 1]
-            const amountValue = parseFloat(hiddenInput.value)
             const newAmount = checked
                 ? (amountValue + (amountValue * feeValuePercent + feeValue)).toFixed(2)
                 : amountValue.toFixed(2)
 
-            const currencySymbol = document.querySelector('input[name="currency"]');
-            const feeTotal = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: currencySymbol.value }).format(newAmount)
+            lastElement.textContent = new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: moedaAtual()
+            }).format(newAmount)
 
-            lastElement.textContent = feeTotal
             atualizarTaxaDeRecuperacao()
             atualizarLabelTaxa()
         }
@@ -106,13 +157,14 @@ document.addEventListener('DOMContentLoaded', function () {
     // Função para adicionar um novo item na lista de doações
     function adicionarElementoTaxaDeRecuperacao() {
         const list = document.querySelector('.givewp-elements-donationSummary__list')
-        const hiddenInput = document.querySelector('input[name="amount"]')
+        const amountValue = valorDaDoacao()
 
-        if (list && hiddenInput) {
-            const amountValue = parseFloat(hiddenInput.value)
+        if (list && amountValue !== null) {
             const novoItem = document.createElement('li')
-            const currencySymbol = document.querySelector('input[name="currency"]');
-            const feeTotal = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: currencySymbol.value }).format((amountValue * feeValuePercent + feeValue).toFixed(2))
+            const feeTotal = new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: moedaAtual()
+            }).format((amountValue * feeValuePercent + feeValue).toFixed(2))
             let feeText = ''
             let feePorcentText = ''
             let feeDescriptionText = 'Sem taxa de recuperação'
@@ -224,19 +276,19 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (!window.listValues) {
                         window.listValues = document.querySelector('.givewp-elements-donationSummary__list__item__value')
 
-                        if (listValues && window.lknFeeCheckbox) {
-                            const feeValue = parseFloat(varsPhp.feeValue)
-                            const feeValuePercent = parseFloat(varsPhp.feeValuePercent)
+                        if (window.listValues && window.lknFeeCheckbox) {
                             adicionarElementoTaxaDeRecuperacao()
                             atualizarTextos(true)
-                            info = document.querySelector('#fee-recovery')
-                            info.style.display = 'block'
+                            const info = document.querySelector('#fee-recovery')
+                            if (info) {
+                                info.style.display = 'block'
+                            }
                             window.testeTentativas = true
                         }
                     } else {
-                        listValues = document.querySelector('.givewp-elements-donationSummary__list__item__value')
-                        info = document.querySelector('#fee-recovery')
-                        if (listValues && !info) {
+                        window.listValues = document.querySelector('.givewp-elements-donationSummary__list__item__value')
+                        const info = document.querySelector('#fee-recovery')
+                        if (window.listValues && !info) {
                             window.listValues = false
                         }
                     }

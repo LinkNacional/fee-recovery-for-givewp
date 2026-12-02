@@ -82,6 +82,27 @@ class Test_New_Form_Assets extends WP_UnitTestCase {
         $this->assertStringContainsString('Cobrir a taxa de ##?', $data);
     }
 
+    /**
+     * O formulario 3.0 e renderizado dentro de um iframe servido pela rota
+     * givewp-route=donation-form-view. Nessa requisicao is_singular('give_forms')
+     * eh falso, entao os scripts precisam entrar pelo hook que o proprio Give
+     * dispara ao montar o documento do iframe.
+     */
+    public function test_script_carregado_na_rota_do_iframe_do_formulario(): void {
+        give_update_option('lkn_fee_recovery_vfb', 'enabled');
+
+        do_action('givewp_donation_form_enqueue_scripts');
+
+        $this->assertTrue(
+            wp_script_is('lkn-fee-recovery-new-form', 'enqueued'),
+            'O JS da Form 3.0 nao foi enfileirado na rota do iframe do formulario.'
+        );
+
+        $registrado = wp_scripts()->registered['lkn-fee-recovery-new-form'] ?? null;
+        $this->assertNotNull($registrado, 'Handle do script nao registrado no iframe.');
+        $this->assertStringContainsString('varsPhp', $registrado->extra['data'] ?? '');
+    }
+
     public function test_form_3_0_desabilitado_nao_carrega_o_script(): void {
         $this->ir_para_formulario();
 

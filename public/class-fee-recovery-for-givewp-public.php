@@ -50,6 +50,9 @@ final class Fee_Recovery_For_Givewp_Public
 
         // add_action('give_fields_before_donation_levels', array($this, 'load_page'), 10, 2); // Give\Framework\FieldsAPI\Group and form_id
         add_action('give_after_donation_levels', array($this, 'load_page'), 10, 2); // form_id and array with form args
+
+        // Documento do iframe da Form 3.0 (rota donation-form-view).
+        add_action('givewp_donation_form_enqueue_scripts', array($this, 'enqueue_new_form_script'));
     }
 
     /**
@@ -126,28 +129,10 @@ final class Fee_Recovery_For_Givewp_Public
 
             $enabledFee = give_get_option('lkn_fee_recovery_setting_field', 'disabled');
 
-            // O script da Form 3.0 precisa da pagina do formulario, nao do
-            // hook do schema: aquele dispara na requisicao REST e o
-            // wp_enqueue_script nao chega ao HTML.
-            if ('disabled' !== $enabledFeeNewForm) {
-                $description = give_get_option('lkn_fee_recovery_setting_field_description', __('Cover the payment fee?', 'fee-recovery-for-givewp'));
-
-                wp_enqueue_script(
-                    'lkn-fee-recovery-new-form',
-                    plugin_dir_url(__FILE__) . 'js/fee-recovery-for-givewp-new-form.js',
-                    array(),
-                    $this->version,
-                    true
-                );
-
-                wp_localize_script('lkn-fee-recovery-new-form', 'varsPhp', array(
-                    'description' => $description,
-                    'feeValue' => $feeValue,
-                    'feeValuePercent' => $feeValuePercent,
-                    'enabledFee' => $enabledFeeNewForm,
-                    'currency' => give_currency_symbol(give_get_currency()),
-                ));
-            }
+            // Tambem enfileirado no hook da rota do iframe da Form 3.0 (ver
+            // enqueue_new_form_script). Aqui cobre o formulario renderizado
+            // inline, sem iframe.
+            $this->enqueue_new_form_script();
 
             if ('global' === $enabledFee) {
                 $form_id = get_the_ID();
@@ -162,6 +147,40 @@ final class Fee_Recovery_For_Givewp_Public
 
 
         }
+    }
+
+    /**
+     * Enfileira o JS da Form 3.0 e entrega as variaveis que ele usa.
+     *
+     * A Form 3.0 roda dentro de um iframe servido pela rota
+     * givewp-route=donation-form-view, onde is_singular('give_forms') eh falso e
+     * o hook wp_enqueue_scripts nao enxerga o documento. O Give dispara
+     * givewp_donation_form_enqueue_scripts dentro da renderizacao desse iframe,
+     * que eh o ponto correto.
+     *
+     * @since 1.0.1
+     */
+    public function enqueue_new_form_script(): void
+    {
+        if ('disabled' === give_get_option('lkn_fee_recovery_vfb', 'disabled')) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'lkn-fee-recovery-new-form',
+            plugin_dir_url(__FILE__) . 'js/fee-recovery-for-givewp-new-form.js',
+            array(),
+            $this->version,
+            true
+        );
+
+        wp_localize_script('lkn-fee-recovery-new-form', 'varsPhp', array(
+            'description' => give_get_option('lkn_fee_recovery_setting_field_description', __('Cover the payment fee?', 'fee-recovery-for-givewp')),
+            'feeValue' => (float) give_get_option('lkn_fee_recovery_setting_field_fixed', 0),
+            'feeValuePercent' => (float) give_get_option('lkn_fee_recovery_setting_field_percent', 0) / 100,
+            'enabledFee' => give_get_option('lkn_fee_recovery_vfb', 'disabled'),
+            'currency' => give_currency_symbol(give_get_currency()),
+        ));
     }
 
     /**
