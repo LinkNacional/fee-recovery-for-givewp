@@ -16,6 +16,8 @@
  * Plugin URI:        https://wordpress.org/plugins/fee-recovery-for-givewp
  * Description:       Add donor option to cover payment expenses
  * Version:           1.3.3
+ * Requires at least: 6.9
+ * Requires PHP:      8.1
  * Author:            Link Nacional
  * Author URI:        https://www.linknacional.com/wordpress/
  * License:           GPL-3.0+

@@ -2,9 +2,9 @@
 Contributors: linknacional
 Donate link: https://www.linknacional.com.br/wordpress/givewp/
 Tags: fee, donation, givewp, form, recover
-Requires at least: 5.0
-Requires PHP: 8.0
-Tested up to: 6.8
+Requires at least: 6.9
+Requires PHP: 8.1
+Tested up to: 7.1
 Stable tag: 1.3.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
