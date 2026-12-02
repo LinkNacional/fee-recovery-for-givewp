@@ -282,20 +282,9 @@ final class Fee_Recovery_For_Givewp
                 $form->insertAfter('email', $field);
                 $form->insertAfter('email', $nonce_field);
 
-                // Enfileira o script e localiza variáveis
-                $feeValue = (float) give_get_option('lkn_fee_recovery_setting_field_fixed', 0);
-                $feeValuePercent = (float) give_get_option('lkn_fee_recovery_setting_field_percent', 0) / 100;
-
-                if ('disabled' !== $enabledFee) {
-                    wp_enqueue_script('lkn-fee-recovery-new-form', FEE_RECOVERY_FOR_GIVEWP_URL . '/public/js/fee-recovery-for-givewp-new-form.js', array(), $this->version, true);
-                    wp_localize_script('lkn-fee-recovery-new-form', 'varsPhp', array(
-                        'description' => $description,
-                        'feeValue' => $feeValue,
-                        'feeValuePercent' => $feeValuePercent,
-                        'enabledFee' => $enabledFee,
-                        'currency' => give_currency_symbol(give_get_currency())
-                    ));
-                }
+                // O campo eh criado aqui; o script que troca o ## e soma a taxa
+                // eh enfileirado em Fee_Recovery_For_Givewp_Public::enqueue_scripts(),
+                // porque este hook roda em contexto REST e o enqueue nao sai no HTML.
             }
         }, 10, 2); // Prioridade 10 e 2 argumentos
     }
