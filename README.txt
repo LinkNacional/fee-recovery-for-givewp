@@ -1,6 +1,6 @@
 === Fee recovery for GiveWP ===
 Contributors: linknacional
-Donate link: https://www.linknacional.com/wordpress/
+Donate link: https://www.linknacional.com.br/wordpress/givewp/
 Tags: fee, donation, givewp, form, recover
 Requires at least: 5.0
 Requires PHP: 8.0
@@ -13,7 +13,7 @@ Define a recovery fee for your donations forms, give the option to your donor co
 
 == Description ==
 
-The [Fee recovery for GiveWP](https://www.linknacional.com/wordpress/) plugin provides donors with the choice to cover the payment fees associated with their donations made through a donation form on the website. By using this plugin, website owners or non-profit organizations can offer an additional option to donors, allowing them to assume the processing expenses of the transaction.
+The [Fee recovery for GiveWP](https://www.linknacional.com.br/wordpress/givewp/) plugin provides donors with the choice to cover the payment fees associated with their donations made through a donation form on the website. By using this plugin, website owners or non-profit organizations can offer an additional option to donors, allowing them to assume the processing expenses of the transaction.
 
 **Key Features**
 
@@ -25,15 +25,17 @@ The [Fee recovery for GiveWP](https://www.linknacional.com/wordpress/) plugin pr
 
 4. Multiple Payment Gateways: The plugin is compatible with popular payment gateways, ensuring a seamless integration with the existing donation process.
 
-By integrating the Fee recovery for GiveWP plugin into their WordPress site, organizations can empower donors with the choice to contribute more effectively, enabling them to support the cause with full transparency and control over the donation process.
+By integrating the [Fee recovery for GiveWP](https://www.linknacional.com.br/wordpress/givewp/) plugin into their [WordPress](https://www.linknacional.com.br/wordpress/) site, organizations can empower donors with the choice to contribute more effectively, enabling them to support the cause with full transparency and control over the donation process.
 
 **Dependencies**
 
-This plugin needs the [GiveWP](https://wordpress.org/plugins/give/) plugin to work.
+This plugin needs the [GiveWP](https://www.linknacional.com.br/wordpress/givewp/) plugin to work.
+
+Explore our other [WordPress](https://www.linknacional.com.br/wordpress/) plugins for [GiveWP](https://www.linknacional.com.br/wordpress/givewp/) at [Link Nacional — GiveWP Solutions](https://www.linknacional.com.br/wordpress/givewp/).
 
 **User instructions**
 
-1. Go to GiveWP settings menu;
+1. Go to [GiveWP](https://www.linknacional.com.br/wordpress/givewp/) settings menu;
 
 2. Search for the tab 'fee recovery';
 
@@ -44,7 +46,7 @@ This plugin needs the [GiveWP](https://wordpress.org/plugins/give/) plugin to wo
 == Installation ==
 
 1. Upload `fee-recovery-for-givewp.zip` to the `/wp-content/plugins/` directory;
-2. Activate the plugin through the 'Plugins' menu in WordPress.
+2. Activate the plugin through the 'Plugins' menu in [WordPress](https://www.linknacional.com.br/wordpress/).
 
 == Frequently Asked Questions ==
 
@@ -75,6 +77,7 @@ Not in the free version.  We have this option and more in our Fee recovery PRO p
 * Load the Form 3.0 script on the donation form iframe;
 * New settings screen with tabs, cards and field descriptions;
 * Align every input type to the card text;
+* Readme links point to Link Nacional pages instead of WordPress.org.
 
 = 1.3.2 =
 **14/04/2026**
